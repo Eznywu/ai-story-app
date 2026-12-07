@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const outDir = process.env.UI_SCREENSHOT_DIR || "/opt/cursor/artifacts/screenshots";
+const outDir = process.env.UI_SCREENSHOT_DIR || path.join("test-results", "screenshots");
 
 const stories = [
   { id: "story-grandpa", name: "Grandpa", description: "Gentle and reassuring.", languages: ["en"], group: "story", kind: "default", status: "ready", selectable: true, isDefault: true },
@@ -110,7 +110,7 @@ async function openStory(page: Page, locale: string) {
   await page.goto("/story/story-1");
 }
 
-test("MOCK story reader in Japanese and poster card in Spanish", async ({ page }) => {
+test("MOCK story reader in Japanese and save action in Spanish", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openStory(page, "ja");
   await expect(page.getByRole("button", { name: "読み聞かせを準備" })).toBeVisible();
@@ -119,10 +119,10 @@ test("MOCK story reader in Japanese and poster card in Spanish", async ({ page }
   await page.screenshot({ path: path.join(outDir, "MOCK-story-reader-ja-390x844.png") });
 
   await openStory(page, "es");
-  const save = page.getByRole("button", { name: "Guardar mi póster" }).first();
+  const save = page.getByRole("button", { name: "Guardar póster", exact: true }).first();
   await expect(save).toBeVisible();
   await save.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: path.join(outDir, "MOCK-poster-card-es-390x844.png") });
+  await page.screenshot({ path: path.join(outDir, "MOCK-save-poster-es-390x844.png") });
 });
 
 test.beforeAll(() => {

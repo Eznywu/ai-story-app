@@ -25,7 +25,15 @@ export default defineConfig({
     env: {
       ...process.env,
       DATABASE_URL: databaseUrl,
-      VERCEL_ENV: "preview",
+      // Run the built app as a local process so mock media uses disposable local storage.
+      VERCEL: "",
+      VERCEL_ENV: "",
+      VERCEL_OIDC_TOKEN: "",
+      BLOB_STORE_ID: "",
+      BLOB_PUBLIC_STORE_ID: "",
+      BLOB_PRIVATE_STORE_ID: "",
+      BLOB_PUBLIC_READ_WRITE_TOKEN: "",
+      BLOB_PRIVATE_READ_WRITE_TOKEN: "",
       BLOB_READ_WRITE_TOKEN: "",
       OPENAI_API_KEY: "",
       ELEVENLABS_API_KEY: "",

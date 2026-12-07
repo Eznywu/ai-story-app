@@ -7,7 +7,7 @@ import { INTERFACE_LOCALES, type InterfaceLocale } from "../../lib/i18n/locales"
 
 const ORIGIN = "http://127.0.0.1:3456";
 const phase = process.env.AB18_SHOT_PHASE || "after";
-const outDir = process.env.AB18_SHOT_DIR || path.join("/opt/cursor/artifacts/screenshots", `ab18-${phase}`);
+const outDir = process.env.AB18_SHOT_DIR || path.join("test-results", "screenshots", `ab18-${phase}`);
 
 const SHOTS: { locale: InterfaceLocale; story: "en" | "zh-Hant" }[] = [
   { locale: "en", story: "en" },
