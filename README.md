@@ -6,6 +6,8 @@ Kid-focused story app built with Next.js + Capacitor:
 - Produces TTS audio
 - Supports web and iOS workflows
 
+For the Phase A mock setup, browser checks and release handoff, see [Run the family story app locally](docs/local-qa.md).
+
 ## Quick Start
 
 1. Copy `.env.example` to `.env.local` and set **`DATABASE_URL`** to a **PostgreSQL** connection string ([Neon](https://neon.tech) free tier works well).

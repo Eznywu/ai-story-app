@@ -183,7 +183,10 @@ test("record, replay, retry, save, preview, and delete still work", async ({ pag
   await page.getByRole("button", { name: copy.stop }).click();
   await page.getByRole("button", { name: copy.useTake }).click();
   await expect(page.getByRole("heading", { name: copy.previewTitle })).toBeVisible();
-  const preview = page.waitForResponse((response) => response.url().includes("/api/voice-preview"));
+  // The audio request fails first. The follow-up fetch carries the JSON reason shown in the UI.
+  const preview = page.waitForResponse((response) =>
+    response.request().resourceType() === "fetch" && new URL(response.url()).pathname === "/api/voice-preview"
+  );
   await page.getByRole("button", { name: new RegExp(copy.preview) }).click();
   const previewResponse = await preview;
   expect(previewResponse.status()).toBeGreaterThanOrEqual(400);
